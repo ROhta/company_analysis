@@ -6,12 +6,15 @@ import { TabButton } from './components/TabButton';
 import { PLSection } from './components/PLSection';
 import { BSSection } from './components/BSSection';
 import { CFSection } from './components/CFSection';
+import type { CompanyData, GetComment } from './types/companyData';
+
+type Tab = 'pl' | 'bs' | 'cf';
 
 /**
  * 財務諸表メインコンポーネント
  */
-export const FinancialStatements = ({ companyData }) => {
-  const [activeTab, setActiveTab] = useState('cf');
+export const FinancialStatements = ({ companyData }: { companyData: CompanyData }) => {
+  const [activeTab, setActiveTab] = useState<Tab>('cf');
 
   const {
     name,
@@ -56,10 +59,10 @@ export const FinancialStatements = ({ companyData }) => {
   );
 
   // コメント取得関数
-  const getComment = useCallback((section, key) => {
-    const customComment = comments?.[section]?.[key];
+  const getComment: GetComment = useCallback((section, key) => {
+    const customComment: string | false | null | undefined = comments?.[section]?.[key];
     if (customComment === false) return null;
-    return customComment ?? defaultComments[section]?.[key] ?? null;
+    return customComment ?? defaultComments[section][key];
   }, [comments, defaultComments]);
 
   return (

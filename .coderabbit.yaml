@@ -36,14 +36,14 @@ reviews:
       instructions: |
         - テスト名が仕様を表現しているか、境界値・異常系がカバーされているか確認する。
         - unittest によるネットワーク非依存（外部 API を叩かない）が保たれているか確認する。
-    - path: "financialStatements/**/*.jsx"
+    - path: "financialStatements/**/*.tsx"
       instructions: |
         - React フックの依存配列・不要な再レンダリング・副作用の扱いに注意する。
         - recharts へ渡すデータ整形の正確さ、財務数値の表示単位・桁区切り・欠損値/ゼロ除算の扱いを確認する。
         - IFRS/日本基準など会計基準差の分岐や符号表示のロジックが正しいか確認する。
-    - path: "financialStatements/**/*.js"
+    - path: "financialStatements/**/*.ts"
       instructions: |
-        - hooks / utils / constants のロジック純度・副作用の局所化を確認する。
+        - hooks / utils / constants / types のロジック純度・副作用の局所化を確認する。
         - 財務数値のフォーマット（桁区切り・単位・欠損値/ゼロ除算）や定数定義の正確さに注意する。
     - path: "**/*.md"
       instructions: |

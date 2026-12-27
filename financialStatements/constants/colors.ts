@@ -45,15 +45,3 @@ export const COLORS = {
     neutral: '#6b7280',
   },
 };
-
-// B/S積み上げグラフ用の凡例ペイロード
-export const BS_LEGEND_PAYLOAD = [
-  { value: '現金預金', type: 'square', color: COLORS.bs.現金預金 },
-  { value: 'その他流動資産', type: 'square', color: COLORS.bs.その他流動資産 },
-  { value: '有形固定資産', type: 'square', color: COLORS.bs.有形固定資産 },
-  { value: '無形固定資産', type: 'square', color: COLORS.bs.無形固定資産 },
-  { value: '投資その他', type: 'square', color: COLORS.bs.投資その他 },
-  { value: '流動負債', type: 'square', color: COLORS.bs.流動負債 },
-  { value: '固定負債', type: 'square', color: COLORS.bs.固定負債 },
-  { value: '純資産', type: 'square', color: COLORS.bs.純資産 },
-];

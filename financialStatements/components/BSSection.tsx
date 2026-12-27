@@ -1,15 +1,22 @@
 import { useMemo } from 'react';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, type LabelProps } from 'recharts';
 import { toOku, toOkuDecimal, calcPercent } from '../utils/formatters';
-import { COLORS, BS_LEGEND_PAYLOAD } from '../constants/colors';
+import { COLORS } from '../constants/colors';
 import { MetricCard } from './MetricCard';
 import { BreakdownPanel } from './BreakdownPanel';
 import { StackedTooltip } from './ChartTooltip';
+import type { AxisSettings, BalanceSheet, GetComment } from '../types/companyData';
+
+type BSSectionProps = {
+  bs: BalanceSheet;
+  settings: AxisSettings;
+  getComment: GetComment;
+};
 
 /**
  * 貸借対照表（B/S）セクション
  */
-export const BSSection = ({ bs, settings, getComment }) => {
+export const BSSection = ({ bs, settings, getComment }: BSSectionProps) => {
   // 合計値を計算
   const totalAssets = useMemo(() =>
     Object.values(bs.assets).reduce((sum, v) => sum + v, 0),
@@ -31,8 +38,12 @@ export const BSSection = ({ bs, settings, getComment }) => {
   );
 
   // 棒グラフ内ラベル描画関数
-  const renderCustomBarLabel = (itemName) => (props) => {
-    const { x, y, width, height } = props;
+  const renderCustomBarLabel = (itemName: keyof typeof individualValues) => (props: LabelProps) => {
+    // recharts の型は文字列の座標も許すが、棒グラフのラベルには数値が渡る
+    const x = Number(props.x);
+    const y = Number(props.y);
+    const width = Number(props.width);
+    const height = Number(props.height);
     const value = individualValues[itemName];
     if (height < 25 || !value) return null;
     return (
@@ -88,8 +99,8 @@ export const BSSection = ({ bs, settings, getComment }) => {
               domain={settings.domain}
               ticks={settings.ticks}
             />
-            <Tooltip content={<StackedTooltip />} />
-            <Legend wrapperStyle={{ paddingTop: 20 }} iconType="square" payload={BS_LEGEND_PAYLOAD} />
+            <Tooltip content={StackedTooltip} />
+            <Legend wrapperStyle={{ paddingTop: 20 }} iconType="square" />
 
             <Bar dataKey="投資その他" stackId="stack" fill={COLORS.bs.投資その他} name="投資その他" label={renderCustomBarLabel('投資その他')} />
             <Bar dataKey="無形固定資産" stackId="stack" fill={COLORS.bs.無形固定資産} name="無形固定資産" />

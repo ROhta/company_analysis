@@ -23,12 +23,13 @@ import { join } from 'node:path';
 import { describe, it, expect, afterEach } from 'vite-plus/test';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { FinancialStatements } from '../financialStatements';
+import type { CompanyData } from '../types/companyData';
 
 // public/ 配下は Vite が「バンドルせず dist にそのままコピーする静的アセット」として扱う領域で、
 // モジュールとして import する使い方は想定されていない（ルート絶対パスの URL で参照するもの）。
 // 実行時にファイルとして読むことで、その扱いに沿いつつ実データをそのままテストに使う。
 // フィクスチャを別途複製すると実データとdrift するため、コピーは作らない。
-const companyData = JSON.parse(
+const companyData: CompanyData = JSON.parse(
   readFileSync(join(import.meta.dirname, '../public/kakiyasu2026.json'), 'utf8'),
 );
 
@@ -36,9 +37,9 @@ const companyData = JSON.parse(
 // useCompanyData（fetch 依存）を経由せずに描画できる。テストデータは実データを流用する。
 const renderApp = () => render(<FinancialStatements companyData={companyData} />);
 
-const count = (container, selector) => container.querySelectorAll(selector).length;
+const count = (container: HTMLElement, selector: string) => container.querySelectorAll(selector).length;
 
-const expectChartsRendered = (container, tabLabel) => {
+const expectChartsRendered = (container: HTMLElement, tabLabel: string) => {
   expect(count(container, '.recharts-surface'), `${tabLabel}: surface`).toBeGreaterThan(0);
   expect(count(container, '.recharts-bar-rectangle'), `${tabLabel}: bar`).toBeGreaterThan(0);
   expect(count(container, '.recharts-cartesian-axis'), `${tabLabel}: axis`).toBeGreaterThan(0);
@@ -49,7 +50,7 @@ afterEach(cleanup);
 describe('FinancialStatements のチャート描画', () => {
   it('3 タブすべてでチャートが描画され、C/F では ReferenceLine も出る', () => {
     const { container } = renderApp();
-    const clickTab = (name) => fireEvent.click(screen.getByRole('button', { name }));
+    const clickTab = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
 
     // 既定タブは C/F。ReferenceLine は C/F にしか無い。
     expectChartsRendered(container, 'C/F（既定）');

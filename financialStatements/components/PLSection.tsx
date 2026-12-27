@@ -5,11 +5,18 @@ import { COLORS } from '../constants/colors';
 import { MetricCard } from './MetricCard';
 import { BreakdownPanel } from './BreakdownPanel';
 import { PlTooltip } from './ChartTooltip';
+import type { AxisSettings, ProfitAndLoss, ProfitAndLossPeriod } from '../types/companyData';
+
+type PLSectionProps = {
+  pl: ProfitAndLoss;
+  plComparison: ProfitAndLossPeriod[] | undefined;
+  settings: AxisSettings;
+};
 
 /**
  * 損益計算書（P/L）セクション
  */
-export const PLSection = ({ pl, plComparison, settings }) => {
+export const PLSection = ({ pl, plComparison, settings }: PLSectionProps) => {
   // チャートデータをメモ化
   const plData = useMemo(() => [
     { name: '売上高', value: pl.売上高.value, color: COLORS.pl.売上高 },
@@ -67,7 +74,7 @@ export const PLSection = ({ pl, plComparison, settings }) => {
               domain={settings.domain}
               ticks={settings.ticks}
             />
-            <Tooltip content={<PlTooltip />} />
+            <Tooltip content={PlTooltip} />
             <Bar dataKey="value" radius={[8, 8, 0, 0]}>
               {plData.map((entry, index) => (
                 <Cell key={index} fill={entry.color} />
@@ -78,7 +85,7 @@ export const PLSection = ({ pl, plComparison, settings }) => {
       </div>
 
       {/* 期間比較チャート */}
-      {plComparison?.length > 0 && (
+      {plComparison && plComparison.length > 0 && (
         <div className="bg-white rounded-xl p-6 shadow-md">
           <h2 className="text-xl font-bold text-gray-800 mb-4">{plComparison.length}期業績比較（億円）</h2>
           <ResponsiveContainer width="100%" height={300}>
@@ -90,7 +97,7 @@ export const PLSection = ({ pl, plComparison, settings }) => {
                 domain={settings.domain}
                 ticks={settings.ticks}
               />
-              <Tooltip formatter={(v) => `${toOkuDecimal(v)}億円`} />
+              <Tooltip formatter={(v) => `${toOkuDecimal(Number(v))}億円`} />
               <Legend />
               <Bar dataKey="売上高" fill={COLORS.pl.売上高} radius={[4, 4, 0, 0]} />
               <Bar dataKey="営業利益" fill={COLORS.pl.営業利益} radius={[4, 4, 0, 0]} />
