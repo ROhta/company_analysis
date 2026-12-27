@@ -22,7 +22,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup node / pnpm
-        uses: ROhta/apm-config/.github/actions/setup-node-pnpm@62a36277a1ff5371b9284bea3fc23e6147971df5
+        uses: ROhta/apm-config/.github/actions/setup-node-pnpm@d028eba49911c4e79b07f2f1f7beebebcc113ebb
         with:
           mise-directory: financialStatements
           working-directory: financialStatements
