@@ -6,7 +6,6 @@ on:
 permissions:
   contents: read
 
-# 同じ PR に新しいコミットが積まれたら、古い実行は取り消す
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true

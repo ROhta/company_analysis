@@ -1,12 +1,8 @@
-# pnpm の設定ファイル（単一パッケージでも pnpm は設定をここに置く）。
-# pnpm はサプライチェーン保護のため依存の postinstall を既定でブロックする。
-# esbuild は vite が依存する正規のビルドツールで、postinstall でプラットフォーム別
-# バイナリを配置するため実行を許可する（未許可だとクリーンインストールで build が壊れ得る）。
 allowBuilds:
   esbuild: true
-# vite-plus が同梱する vitest 等が引く vite の版を vite-plus 本体と揃えるため、vite は catalog へ override する。
 catalog:
   vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
   vite-plus: 1.12.0
+# 間接依存の vite も vite-plus の版に揃える
 overrides:
   vite@*: "catalog:"
