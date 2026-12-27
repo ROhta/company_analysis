@@ -24,21 +24,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      # node / pnpm のバージョンは financialStatements/mise.toml + mise.lock を単一ソースとして
-      # mise で導入する（ローカル開発と完全に同一の版になる）。
-      # ここには具体的なバージョンも宣言スタイルも書かない。書けば単一ソース側の変更に追随できず
-      # 必ずドリフトする（実際に過去 2 回陳腐化させた）。版を知りたい場合は上記 2 ファイルを見ること。
-      # mise 本体も固定する。未指定だと最新リリースが入るため、lockfile を解釈する側だけが
-      # 浮動して再現性が崩れる。値は実 CI ログで確認した版のみを書く（推測で書かない）。
-      - name: Setup mise (node / pnpm)
-        uses: jdx/mise-action@f5be966e4a917d54244728e6a5fdcd1d93a35e6c # v5.2.6
+      # node / pnpm のバージョンは financialStatements/mise.toml + mise.lock を単一ソースとする。
+      # mise 本体の版は共通アクションが固定する。
+      - name: Setup node / pnpm
+        uses: ROhta/apm-config/.github/actions/setup-node-pnpm@d9acfd6e44e473b4a84aab1bd569592bec21fe6b
         with:
-          working_directory: financialStatements
-          version: "2026.7.14"
-
-      - name: Install dependencies
-        working-directory: financialStatements
-        run: pnpm install --frozen-lockfile
+          mise-directory: financialStatements
+          working-directory: financialStatements
+          cache-dependency-path: financialStatements/pnpm-lock.yaml
 
       - name: Build
         working-directory: financialStatements

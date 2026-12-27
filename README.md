@@ -9,11 +9,9 @@
 | ファイル | 内容 |
 | --- | --- |
 | [`project-overview`](.apm/instructions/project-overview.instructions.md) | 本リポジトリの目的と全体像 |
-| [`agents-workflow`](.apm/instructions/agents-workflow.instructions.md) | サブエージェント（`.apm/agents`）運用ルール |
 | [`tools`](.apm/instructions/tools.instructions.md) | 保管する自作ツール群（analyzeStocks / financialStatements）の一覧 |
-| [`setup`](.apm/instructions/setup.instructions.md) | AI エージェント設定（生成物）の再生成手順 |
 
-他リポジトリ共通の指示（言語・PR レビュー・開発フロー・apm 運用）は共通パッケージ [`ROhta/apm-config/base`](https://github.com/ROhta/apm-config) から `apm install` で配信され、ローカルの `.apm/instructions/` には保持しません。共通指示を変更したい場合は apm-config を編集します。
+他リポジトリ共通の指示（言語・PR レビュー・開発フロー・apm 運用・サブエージェントの管理・ツールの導入）は共通パッケージ [`ROhta/apm-config/base`](https://github.com/ROhta/apm-config) から `apm install` で配信され、ローカルの `.apm/instructions/` には保持しません。共通指示を変更したい場合は apm-config を編集します。
 
 ## MCP
 
