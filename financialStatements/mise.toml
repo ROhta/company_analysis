@@ -30,7 +30,7 @@
 # "No lockfile URL found" により失敗する。実行後は platforms.* の数を更新前と必ず比較すること。
 # なお pnpm は macos-x64 の成果物を持たないため 5 件が正常（欠損ではない）。
 # linux-arm64-musl は 11.28.1 以降配布されない（起動時に segfault していたため。pnpm#10443）。
-node = "26.13.0"
+node = "26.15.1"
 pnpm = "11.28.10"
 
 [tasks.install]

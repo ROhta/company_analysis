@@ -19,21 +19,20 @@ export const useCompanyData = () => {
       return;
     }
 
-    fetch(`${import.meta.env.BASE_URL}${dataFile}.json`)
-      .then((response) => {
+    const load = async () => {
+      try {
+        const response = await fetch(`${import.meta.env.BASE_URL}${dataFile}.json`);
         if (!response.ok) {
           throw new Error(`404: ${dataFile}.json が見つかりません`);
         }
-        return response.json();
-      })
-      .then((data) => {
-        setCompanyData(data);
-        setLoading(false);
-      })
-      .catch((err) => {
+        setCompanyData(await response.json());
+      } catch (err) {
         setError(err.message);
+      } finally {
         setLoading(false);
-      });
+      }
+    };
+    void load();
   }, []);
 
   return { companyData, loading, error };

@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useCallback } from 'react';
+import { useState, useMemo, useCallback } from 'react';
 import { calcPercent } from './utils/formatters';
 import { useChartSettings } from './hooks/useChartSettings';
 import { generateDefaultComments } from './constants/defaultSettings';
@@ -59,8 +59,7 @@ export const FinancialStatements = ({ companyData }) => {
   const getComment = useCallback((section, key) => {
     const customComment = comments?.[section]?.[key];
     if (customComment === false) return null;
-    if (customComment !== null && customComment !== undefined) return customComment;
-    return defaultComments[section]?.[key] || null;
+    return customComment ?? defaultComments[section]?.[key] ?? null;
   }, [comments, defaultComments]);
 
   return (

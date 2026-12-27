@@ -11,12 +11,14 @@ const HEIGHT = 350;
 // recharts の ResponsiveContainer は ResizeObserver で寸法を取得する。
 // jsdom には実装が無いため、observe された時点で固定サイズを 1 度通知するだけのものを置く。
 globalThis.ResizeObserver = class ResizeObserver {
+  #callback;
+
   constructor(callback) {
-    this.callback = callback;
+    this.#callback = callback;
   }
 
   observe(target) {
-    this.callback([{ target, contentRect: { width: WIDTH, height: HEIGHT } }], this);
+    this.#callback([{ target, contentRect: { width: WIDTH, height: HEIGHT } }], this);
   }
 
   unobserve() {}

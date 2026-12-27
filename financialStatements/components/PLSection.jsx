@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Cell } from 'recharts';
 import { toOku, toOkuDecimal, calcPercent } from '../utils/formatters';
 import { COLORS } from '../constants/colors';
@@ -78,7 +78,7 @@ export const PLSection = ({ pl, plComparison, settings }) => {
       </div>
 
       {/* 期間比較チャート */}
-      {plComparison && plComparison.length > 0 && (
+      {plComparison?.length > 0 && (
         <div className="bg-white rounded-xl p-6 shadow-md">
           <h2 className="text-xl font-bold text-gray-800 mb-4">{plComparison.length}期業績比較（億円）</h2>
           <ResponsiveContainer width="100%" height={300}>

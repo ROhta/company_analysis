@@ -1,5 +1,3 @@
-import React from 'react';
-
 /**
  * 内訳表示用パネルコンポーネント
  */

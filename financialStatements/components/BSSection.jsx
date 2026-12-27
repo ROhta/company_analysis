@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { toOku, toOkuDecimal, calcPercent } from '../utils/formatters';
 import { COLORS, BS_LEGEND_PAYLOAD } from '../constants/colors';
