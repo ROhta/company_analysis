@@ -4,3 +4,9 @@
 # バイナリを配置するため実行を許可する（未許可だとクリーンインストールで build が壊れ得る）。
 allowBuilds:
   esbuild: true
+# vite-plus が同梱する vitest 等が引く vite の版を vite-plus 本体と揃えるため、vite は catalog へ override する。
+catalog:
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
+  vite-plus: 1.12.0
+overrides:
+  vite@*: "catalog:"
