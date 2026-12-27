@@ -1,8 +1,6 @@
 name: Incident drop screening
 
-# ラベル incident-drop の付いた Issue の起票をトリガーに、
-# Issue 本文の ```csv ブロック（code,announce_date）を入力として
-# 公表後の下落率ランキングを算出し、結果を Issue コメントに投稿する。
+# incident-drop ラベルの Issue 本文にある ```csv ブロックから下落率ランキングを算出し、コメントする
 on:
   issues:
     types: [opened]
@@ -13,9 +11,7 @@ on:
         required: true
         type: number
 
-permissions:
-  contents: read
-  issues: write
+permissions: {}
 
 concurrency:
   group: incident-screening-${{ github.event.issue.number || inputs.issue_number }}
@@ -25,6 +21,9 @@ jobs:
   screen:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.issue.labels.*.name, 'incident-drop')
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
     env:
       ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
       GH_TOKEN: ${{ github.token }}
@@ -32,8 +31,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      # python のバージョンは analyzeStocks/mise.toml + mise.lock を単一ソースとして mise で導入する
-      # （deploy.yml と同じ方針。具体的な版はここに書かない）。
       - name: Setup mise (python)
         uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
         with:
@@ -56,8 +53,7 @@ jobs:
 
       - name: Run screening
         working-directory: analyzeStocks
-        # shell: bash を明示すると pipefail が有効になり、python の失敗が
-        # tee の成功で隠れず failure() 側へ伝播する
+        # 明示すると pipefail が有効になり、python の失敗が tee に隠れない
         shell: bash
         env:
           JQUANTS_API_KEY: ${{ secrets.JQUANTS_API_KEY }}
@@ -65,7 +61,6 @@ jobs:
           python screen_incident_drop.py --input incidents_input.csv --plan free | tee result.md
 
       - name: Comment result on issue
-        if: success()
         working-directory: analyzeStocks
         run: |
           {
