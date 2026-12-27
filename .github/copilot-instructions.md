@@ -7,5 +7,5 @@
 - PR レビュー: [`.github/instructions/pr-review.instructions.md`](instructions/pr-review.instructions.md)（SoT は apm-config/base）
 - サブエージェント運用: `.apm/instructions/agents-workflow.instructions.md`
 
-このファイルは Copilot Code Review が `AGENTS.md` を読まない仕様への対応として配置している
+`AGENTS.md` は追跡しない生成物で、クラウドの Copilot Code Review には届かない。その入口として配置している
 手書きスタブであり、`apm` の生成物ではない（追跡対象）。
