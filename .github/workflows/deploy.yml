@@ -27,7 +27,7 @@ jobs:
       # node / pnpm のバージョンは financialStatements/mise.toml + mise.lock を単一ソースとする。
       # mise 本体の版は共通アクションが固定する。
       - name: Setup node / pnpm
-        uses: ROhta/apm-config/.github/actions/setup-node-pnpm@d9acfd6e44e473b4a84aab1bd569592bec21fe6b
+        uses: ROhta/apm-config/.github/actions/setup-node-pnpm@62a36277a1ff5371b9284bea3fc23e6147971df5
         with:
           mise-directory: financialStatements
           working-directory: financialStatements
