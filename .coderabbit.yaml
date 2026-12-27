@@ -5,13 +5,8 @@ tone_instructions: "指摘は具体的に。該当箇所・理由・可能なら
 
 reviews:
   profile: "assertive"
-  request_changes_workflow: false
-  high_level_summary: true
   poem: true
-  review_status: true
   auto_review:
-    enabled: true
-    drafts: false
     ignore_usernames:
       - "dependabot[bot]"
   path_filters:
@@ -48,26 +43,9 @@ reviews:
     - path: "**/*.md"
       instructions: |
         - README・設計/計画ドキュメントとコードの記述が整合しているか、実行手順が最新か確認する。
-  tools:
-    ruff:
-      enabled: true
-    eslint:
-      enabled: true
-    actionlint:
-      enabled: true
-    gitleaks:
-      enabled: true
-    markdownlint:
-      enabled: true
-    yamllint:
-      enabled: true
-
-chat:
-  auto_reply: true
 
 knowledge_base:
   code_guidelines:
-    enabled: true
     filePatterns:
       - ".apm/instructions/*.md"
       - ".github/instructions/*.md"
