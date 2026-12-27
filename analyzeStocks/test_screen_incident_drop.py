@@ -1,4 +1,3 @@
-# analyzeStocks/test_screen_incident_drop.py
 import datetime
 import unittest
 
@@ -11,7 +10,7 @@ class FakeClient:
     def __init__(self, master, bars):
         self._master = master
         self._bars = bars  # {code: [rows]}
-        self.bars_calls = []  # 呼び出し記録（code, from_, to）
+        self.bars_calls = []
 
     def equities_master(self, code=None):
         return self._master
@@ -38,7 +37,6 @@ class TestParseIncidents(unittest.TestCase):
         self.assertEqual(incidents[1].announce_date, datetime.date(2026, 1, 5))
 
     def test_dedupes_mixed_four_and_five_digit_codes(self):
-        # 5803 と 58030 は同一銘柄として重複排除される（先勝ち）
         text = (
             "code,announce_date\n"
             "5803,2025-12-25\n"
@@ -61,41 +59,13 @@ class TestParseIncidents(unittest.TestCase):
             sid.parse_incidents("code,announce_date\n")
 
 
-class TestAnchorDate(unittest.TestCase):
-    def test_strictly_before_announce_date(self):
-        days = [datetime.date(2025, 12, 26), datetime.date(2025, 12, 29),
-                datetime.date(2025, 12, 30)]
-        # 公表日が取引日でも前営業日を基準にする
-        self.assertEqual(sid.anchor_date(datetime.date(2025, 12, 30), days),
-                         datetime.date(2025, 12, 29))
-        # 公表日が休日（年末年始）なら大納会が基準になる
-        self.assertEqual(sid.anchor_date(datetime.date(2026, 1, 3), days),
-                         datetime.date(2025, 12, 30))
-
-    def test_none_when_no_prior_trading_day(self):
-        self.assertIsNone(sid.anchor_date(datetime.date(2025, 12, 26),
-                                          [datetime.date(2025, 12, 26)]))
-
-
-class TestBuildMarketIndexAll(unittest.TestCase):
-    def test_keeps_all_markets(self):
-        master = [
-            {"Code": "1", "CoName": "A社", "MktNm": "プライム"},
-            {"Code": "2", "CoName": "B社", "MktNm": "グロース"},
-        ]
-        idx = sid.build_market_index_all(master)
-        self.assertEqual(set(idx.keys()), {"1", "2"})
-
-
 class TestRun(unittest.TestCase):
     def test_ranks_by_drop_descending(self):
-        # master / bars のキーは J-Quants 形式の5桁コード。入力は4桁で与える。
         master = [
             {"Code": "11110", "CoName": "下落社", "MktNm": "プライム"},
             {"Code": "22220", "CoName": "堅調社", "MktNm": "グロース"},
         ]
         bars = {
-            # 公表 2026-01-05（月）。基準日は直前営業日 2025-12-30。
             "11110": [
                 {"Date": "2025-12-30", "C": 1000.0},
                 {"Date": "2026-01-05", "C": 950.0},
@@ -121,7 +91,6 @@ class TestRun(unittest.TestCase):
         self.assertAlmostEqual(results[1]["drop_pct"], 0.4)
 
     def test_huge_window_raises_overflow(self):
-        # 巨大な window では日付計算が範囲外になり OverflowError（呼び出し側で捕捉する）
         master = [{"Code": "11110", "CoName": "A社", "MktNm": "プライム"}]
         incidents = [sid.Incident("1111", datetime.date(2026, 1, 5))]
         with self.assertRaises(OverflowError):
@@ -145,7 +114,6 @@ class TestNormalizeCode(unittest.TestCase):
 
 class TestRunCodeNormalization(unittest.TestCase):
     def test_four_digit_input_matches_five_digit_master_and_bars(self):
-        # master / bars は J-Quants 形式の5桁コードで返る
         master = [{"Code": "58030", "CoName": "フジクラ", "MktNm": "プライム"}]
         bars = {"58030": [
             {"Date": "2025-12-24", "C": 2000.0},
@@ -156,7 +124,6 @@ class TestRunCodeNormalization(unittest.TestCase):
         incidents = [sid.Incident("5803", datetime.date(2025, 12, 25))]
         results = sid.run(client, incidents, window=10)
         self.assertEqual(len(results), 1)
-        # 表示コードは入力どおり4桁、名称・市場は5桁マスタから付与される
         self.assertEqual(results[0]["code"], "5803")
         self.assertEqual(results[0]["name"], "フジクラ")
         self.assertEqual(results[0]["market"], "プライム")
@@ -183,7 +150,7 @@ class TestFormatResultsMarkdown(unittest.TestCase):
             "code": "1111", "name": "下落社", "market": "プライム",
             "announce_date": "2026-01-05", "anchor_date": "2025-12-30",
             "ref_close": 1000.0, "min_close": 880.0, "min_date": "2026-01-06",
-            "drop_pct": 12.0, "window_used": 3,
+            "drop_pct": 12.0,
         }]
         md = sid.format_results_markdown(results, window=10)
         self.assertIn("下落社", md)

@@ -100,7 +100,7 @@ python3 screen_incident_drop.py --input incidents.csv --plan free
 cd analyzeStocks && python3 -m unittest discover -p 'test_*.py' -v
 ```
 
-- `calendar_logic.py`（純粋関数）・`jquants_client.py`（APIクライアント）・`screen_dividend_drop.py`（統合）・`screen_incident_drop.py`（統合）に対する単体テスト。ネットワーク非依存（クライアントは transport 注入でモック）。
+- `calendar_logic.py`（純粋関数）・`jquants_client.py`（APIクライアント）・`screening.py`（両スクリーニングの共通処理）・`screen_dividend_drop.py`（統合）・`screen_incident_drop.py`（統合）に対する単体テスト。ネットワーク非依存（クライアントは transport 注入でモック）。
 
 ## 今後の開発検討事項
 
