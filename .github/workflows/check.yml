@@ -1,0 +1,56 @@
+name: Check
+on:
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+# 同じ PR に新しいコミットが積まれたら、古い実行は取り消す
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  financialStatements:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: financialStatements
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup node / pnpm
+        uses: ROhta/apm-config/.github/actions/setup-node-pnpm@62a36277a1ff5371b9284bea3fc23e6147971df5
+        with:
+          mise-directory: financialStatements
+          working-directory: financialStatements
+          cache-dependency-path: financialStatements/pnpm-lock.yaml
+
+      - name: Lint and type check
+        run: pnpm check
+
+      - name: Test
+        run: pnpm test
+
+      - name: Build
+        run: pnpm build
+
+  analyzeStocks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup mise (python)
+        uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
+        with:
+          working_directory: analyzeStocks
+          version: "2026.12.18"
+
+      - name: Test
+        working-directory: analyzeStocks
+        run: python -m unittest
