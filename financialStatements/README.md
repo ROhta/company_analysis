@@ -14,7 +14,7 @@ mise install   # 初回のみ: node・pnpm を mise.toml / mise.lock の版で�
 mise run dev   # 依存インストール込みで vite 開発サーバを起動
 ```
 
-定義済みタスク: `dev`（開発起動）/ `build`（本番ビルド）/ `preview`（ビルド結果のプレビュー）/ `install`（依存インストール）。実バージョンは `mise.lock` で固定されます（Node.js 24系 / pnpm 11系）。
+定義済みタスク: `dev`（開発起動）/ `build`（本番ビルド）/ `preview`（ビルド結果のプレビュー）/ `install`（依存インストール）。実バージョンは `mise.toml` と `mise.lock` で固定されます。
 
 mise を使わない場合は `mise.toml` 記載の版を各自で用意し、`pnpm install && pnpm dev` でも起動できます。
 
@@ -52,7 +52,7 @@ http://localhost:5174/?companyData=kakiyasu2026
 }
 ```
 
-各セクション（`pl` / `bs` / `cf`）の項目構成は `public/kakiyasu2026.json` を正としてください。特に以下に注意します。
+各セクション（`pl` / `bs` / `cf`）の項目構成は `types/companyData.ts` の型を正とし、記入例は `public/kakiyasu2026.json` を参照してください。特に以下に注意します。
 
 - **金額の単位は百万円**に統一する。
 - **`cf.details` は必須**（`営業CF`: 税前利益・減価償却費・運転資本増減 ／ `投資CF`: 子会社株式取得・有形固定資産取得 ／ `財務CF`: 配当金支払・その他）。コンポーネントが直接参照するため、欠けると描画時にエラーになります。

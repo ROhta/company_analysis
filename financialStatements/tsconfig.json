@@ -1,0 +1,13 @@
+{
+  "extends": "@rohta/toolchain-config/tsconfig.json",
+  "compilerOptions": {
+    "lib": ["dom", "dom.iterable", "es2025"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "types": ["node", "vite-plus/client"],
+    "noEmit": true
+  },
+  "include": ["**/*.ts", "**/*.tsx"],
+  "exclude": ["node_modules", "dist"]
+}

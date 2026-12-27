@@ -1,13 +1,12 @@
 import { useMemo } from 'react';
 import { DEFAULT_CHART_SETTINGS } from '../constants/defaultSettings';
+import type { ChartSettings, CustomChartSettings } from '../types/companyData';
 
 /**
  * チャート設定をマージするカスタムフック
  * カスタム設定があればそちらを優先、なければデフォルト設定を使用
- * @param {object} chartSettings - カスタムチャート設定
- * @returns {object} マージされたチャート設定
  */
-export const useChartSettings = (chartSettings) => {
+export const useChartSettings = (chartSettings: CustomChartSettings | undefined): ChartSettings => {
   return useMemo(() => ({
     pl: chartSettings?.pl ?? DEFAULT_CHART_SETTINGS.pl,
     bs: chartSettings?.bs ?? DEFAULT_CHART_SETTINGS.bs,

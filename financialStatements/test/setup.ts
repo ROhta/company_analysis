@@ -8,17 +8,29 @@
 const WIDTH = 800;
 const HEIGHT = 350;
 
+const rect: DOMRect = {
+  width: WIDTH,
+  height: HEIGHT,
+  top: 0,
+  left: 0,
+  right: WIDTH,
+  bottom: HEIGHT,
+  x: 0,
+  y: 0,
+  toJSON() {},
+};
+
 // recharts の ResponsiveContainer は ResizeObserver で寸法を取得する。
 // jsdom には実装が無いため、observe された時点で固定サイズを 1 度通知するだけのものを置く。
 globalThis.ResizeObserver = class ResizeObserver {
-  #callback;
+  #callback: ResizeObserverCallback;
 
-  constructor(callback) {
+  constructor(callback: ResizeObserverCallback) {
     this.#callback = callback;
   }
 
-  observe(target) {
-    this.#callback([{ target, contentRect: { width: WIDTH, height: HEIGHT } }], this);
+  observe(target: Element) {
+    this.#callback([{ target, contentRect: rect, borderBoxSize: [], contentBoxSize: [], devicePixelContentBoxSize: [] }], this);
   }
 
   unobserve() {}
@@ -27,25 +39,13 @@ globalThis.ResizeObserver = class ResizeObserver {
 };
 
 // ResponsiveContainer は offsetWidth / getBoundingClientRect も参照する。
-for (const [prop, value] of [
-  ['offsetWidth', WIDTH],
-  ['offsetHeight', HEIGHT],
-  ['clientWidth', WIDTH],
-  ['clientHeight', HEIGHT],
-]) {
+for (const [prop, value] of Object.entries({
+  offsetWidth: WIDTH,
+  offsetHeight: HEIGHT,
+  clientWidth: WIDTH,
+  clientHeight: HEIGHT,
+})) {
   Object.defineProperty(HTMLElement.prototype, prop, { configurable: true, value });
 }
 
-HTMLElement.prototype.getBoundingClientRect = function getBoundingClientRect() {
-  return {
-    width: WIDTH,
-    height: HEIGHT,
-    top: 0,
-    left: 0,
-    right: WIDTH,
-    bottom: HEIGHT,
-    x: 0,
-    y: 0,
-    toJSON() {},
-  };
-};
+HTMLElement.prototype.getBoundingClientRect = () => rect;

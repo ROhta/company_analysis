@@ -5,11 +5,19 @@ import { COLORS } from '../constants/colors';
 import { MetricCard } from './MetricCard';
 import { BreakdownPanel } from './BreakdownPanel';
 import { CfTooltip } from './ChartTooltip';
+import type { CashFlow, CashFlowPeriod, ChartSettings, GetComment } from '../types/companyData';
+
+type CFSectionProps = {
+  cf: CashFlow;
+  cfComparison: CashFlowPeriod[] | undefined;
+  settings: ChartSettings['cf'];
+  getComment: GetComment;
+};
 
 /**
  * キャッシュフロー計算書（C/F）セクション
  */
-export const CFSection = ({ cf, cfComparison, settings, getComment }) => {
+export const CFSection = ({ cf, cfComparison, settings, getComment }: CFSectionProps) => {
   // 棒グラフ用データをメモ化
   const cfBarData = useMemo(() => [
     { name: '営業CF', value: cf.営業CF.value, color: COLORS.cf.営業CF },
@@ -74,7 +82,7 @@ export const CFSection = ({ cf, cfComparison, settings, getComment }) => {
               domain={settings.composition.domain}
               ticks={settings.composition.ticks}
             />
-            <Tooltip content={<CfTooltip />} />
+            <Tooltip content={CfTooltip} />
             <ReferenceLine y={0} stroke="#374151" strokeWidth={1} />
             <ReferenceLine
               y={cf.フリーCF.value}
@@ -117,7 +125,7 @@ export const CFSection = ({ cf, cfComparison, settings, getComment }) => {
               ticks={settings.waterfall.ticks}
             />
             <Tooltip
-              formatter={(v) => [`${toOkuDecimal(v)}億円`, '金額']}
+              formatter={(v) => [`${toOkuDecimal(Number(v))}億円`, '金額']}
               labelStyle={{ fontWeight: 'bold' }}
             />
             <ReferenceLine y={0} stroke="#374151" strokeWidth={2} />
@@ -143,7 +151,7 @@ export const CFSection = ({ cf, cfComparison, settings, getComment }) => {
       </div>
 
       {/* 期間比較チャート */}
-      {cfComparison?.length > 0 && (
+      {cfComparison && cfComparison.length > 0 && (
         <div className="bg-white rounded-xl p-6 shadow-md">
           <h2 className="text-xl font-bold text-gray-800 mb-4">{cfComparison.length}期キャッシュフロー比較（億円）</h2>
           <ResponsiveContainer width="100%" height={350}>
@@ -155,7 +163,7 @@ export const CFSection = ({ cf, cfComparison, settings, getComment }) => {
                 domain={settings.comparison.domain}
                 ticks={settings.comparison.ticks}
               />
-              <Tooltip formatter={(v) => `${toOkuDecimal(v)}億円`} />
+              <Tooltip formatter={(v) => `${toOkuDecimal(Number(v))}億円`} />
               <Legend />
               <ReferenceLine y={0} stroke="#374151" strokeWidth={1} />
               <Bar dataKey="営業CF" fill={COLORS.cf.営業CF} radius={[4, 4, 0, 0]} />

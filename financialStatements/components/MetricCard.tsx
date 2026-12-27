@@ -1,5 +1,14 @@
 import { isNegativeChange } from '../utils/formatters';
 
+type MetricCardProps = {
+  label: string;
+  value: string | number;
+  unit?: string;
+  borderColor: string;
+  textColor: string;
+  yoyChange?: string | undefined;
+};
+
 /**
  * メトリクス表示用共通カード
  */
@@ -10,7 +19,7 @@ export const MetricCard = ({
   borderColor,
   textColor,
   yoyChange,
-}) => (
+}: MetricCardProps) => (
   <div className={`bg-white rounded-xl p-4 shadow-md border-l-4 ${borderColor}`}>
     <p className="text-sm text-gray-500">{label}</p>
     <p className={`text-2xl font-bold ${textColor}`}>
