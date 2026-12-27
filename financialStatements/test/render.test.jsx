@@ -20,7 +20,7 @@
 
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, it, expect, afterEach } from 'vitest';
+import { describe, it, expect, afterEach } from 'vite-plus/test';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { FinancialStatements } from '../financialStatements';
 
