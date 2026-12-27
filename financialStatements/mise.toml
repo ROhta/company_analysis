@@ -28,8 +28,8 @@
 # `mise install` だけだと mise.lock の platforms.* が消えることがある（node 24→26 で実際に
 # 7 件が全消失した）。復元し忘れると CI の `mise install --locked` が linux-x64 で
 # "No lockfile URL found" により失敗する。実行後は platforms.* の数を更新前と必ず比較すること。
-# なお pnpm は macos-x64 の成果物を持たないため 5 件が正常（欠損ではない）。
-# linux-arm64-musl は 11.28.1 以降配布されない（起動時に segfault していたため。pnpm#10443）。
+# なお pnpm は上の 5 プラットフォームだけを登録しているため 5 件が正常（欠損ではない）。
+# 12 系は macos-x64 と linux-arm64-musl も配布しているので、必要になったら -p に足す。
 node = "26.15.1"
 pnpm = "12.31.0"
 
