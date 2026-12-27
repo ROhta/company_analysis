@@ -33,6 +33,14 @@ jobs:
           working-directory: financialStatements
           cache-dependency-path: financialStatements/pnpm-lock.yaml
 
+      - name: Lint and type check
+        working-directory: financialStatements
+        run: pnpm check
+
+      - name: Test
+        working-directory: financialStatements
+        run: pnpm test
+
       - name: Build
         working-directory: financialStatements
         run: pnpm build
