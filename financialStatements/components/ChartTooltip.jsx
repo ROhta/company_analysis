@@ -1,4 +1,3 @@
-import React from 'react';
 import { toOkuDecimal } from '../utils/formatters';
 
 /**
@@ -42,7 +41,7 @@ export const StackedTooltip = ({ active, payload, label }) => {
   if (!active || !payload?.length) return null;
 
   // 表示順序を反転（グラフ上部の項目から表示）
-  const reversedPayload = [...payload].reverse();
+  const reversedPayload = payload.toReversed();
 
   return (
     <div className="bg-white p-3 border border-gray-200 rounded-lg shadow-lg">
@@ -53,7 +52,7 @@ export const StackedTooltip = ({ active, payload, label }) => {
         </p>
       ))}
       <p className="text-gray-600 font-semibold mt-2 pt-2 border-t">
-        合計: {toOkuDecimal(payload.reduce((sum, p) => sum + (p.value || 0), 0))}億円
+        合計: {toOkuDecimal(payload.reduce((sum, p) => sum + (p.value ?? 0), 0))}億円
       </p>
     </div>
   );

@@ -1,5 +1,3 @@
-import React from 'react';
-
 /**
  * タブ切り替えボタン
  */

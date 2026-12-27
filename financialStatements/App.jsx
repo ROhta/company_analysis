@@ -1,4 +1,3 @@
-import React from 'react';
 import { useCompanyData } from './hooks/useCompanyData';
 import { FinancialStatements } from './financialStatements';
 

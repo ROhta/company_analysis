@@ -9,12 +9,12 @@ import { DEFAULT_CHART_SETTINGS } from '../constants/defaultSettings';
  */
 export const useChartSettings = (chartSettings) => {
   return useMemo(() => ({
-    pl: chartSettings?.pl || DEFAULT_CHART_SETTINGS.pl,
-    bs: chartSettings?.bs || DEFAULT_CHART_SETTINGS.bs,
+    pl: chartSettings?.pl ?? DEFAULT_CHART_SETTINGS.pl,
+    bs: chartSettings?.bs ?? DEFAULT_CHART_SETTINGS.bs,
     cf: {
-      composition: chartSettings?.cf?.composition || DEFAULT_CHART_SETTINGS.cf.composition,
-      waterfall: chartSettings?.cf?.waterfall || DEFAULT_CHART_SETTINGS.cf.waterfall,
-      comparison: chartSettings?.cf?.comparison || DEFAULT_CHART_SETTINGS.cf.comparison,
+      composition: chartSettings?.cf?.composition ?? DEFAULT_CHART_SETTINGS.cf.composition,
+      waterfall: chartSettings?.cf?.waterfall ?? DEFAULT_CHART_SETTINGS.cf.waterfall,
+      comparison: chartSettings?.cf?.comparison ?? DEFAULT_CHART_SETTINGS.cf.comparison,
     },
   }), [chartSettings]);
 };

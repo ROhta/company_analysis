@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Cell, ComposedChart, Line, ReferenceLine } from 'recharts';
 import { toOku, toOkuDecimal, toOkuSignedDecimal } from '../utils/formatters';
 import { COLORS } from '../constants/colors';
@@ -143,7 +143,7 @@ export const CFSection = ({ cf, cfComparison, settings, getComment }) => {
       </div>
 
       {/* 期間比較チャート */}
-      {cfComparison && cfComparison.length > 0 && (
+      {cfComparison?.length > 0 && (
         <div className="bg-white rounded-xl p-6 shadow-md">
           <h2 className="text-xl font-bold text-gray-800 mb-4">{cfComparison.length}期キャッシュフロー比較（億円）</h2>
           <ResponsiveContainer width="100%" height={350}>
